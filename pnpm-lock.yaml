@@ -35,6 +35,9 @@ importers:
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
+      mongoose:
+        specifier: ^9.13.6
+        version: 9.13.6
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2

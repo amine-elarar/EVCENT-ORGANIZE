@@ -7,14 +7,20 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import 'dotenv/config'
 import { EventsService } from './events/events.service.js';
+import { CoursesModule } from './courses/courses.module.js';
 
-const mongoUrl = process.env.MONGO_URL
-if (!mongoUrl)
-    throw new Error("invalid  Url ");
+
+
+const  mongoURL =   process.env.MONGO_URL;
+
+if(!mongoURL)
+  throw new Error(" Invalid url ");
 
 
 @Module({
-  imports: [MongooseModule.forRoot(mongoUrl) , EventsModule],
+  imports: [ MongooseModule.forRoot(mongoURL)
+     , EventsModule
+    ],
   controllers: [AppController , ],
   providers: [AppService , ],
 })
