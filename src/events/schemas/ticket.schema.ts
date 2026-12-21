@@ -1,8 +1,9 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+import mongoose from "mongoose";
 
 
 @Schema({timestamps:true})
-export class TicketCategorySchema
+export class TicketCategory
 {
     @Prop({required:true})
     name:string
@@ -12,6 +13,9 @@ export class TicketCategorySchema
     
     @Prop({required:true})
     quantity:number
+
+    @Prop({ type:mongoose.Types.ObjectId , ref:'Events' , required:true})
+    eventId:string
 }
 
-export  const  ticketSchema =  SchemaFactory.createForClass(TicketCategorySchema);
+export  const  ticketSchema =  SchemaFactory.createForClass(TicketCategory);
