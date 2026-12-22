@@ -76,4 +76,13 @@ export class EventsService {
             return    eventCategory
         }
 
+        async Search(word:string)
+        {
+            const events = await  this.eventService.find({ title:{  $regex:word, $options:'i'}
+            })
+            console.log(events);
+            return events;
+            
+        }
+
 }

@@ -19,15 +19,24 @@ export class EventsController {
     {
         return  this.eventService.getEvents()
     }
+
      @Get('pagination') 
     getPagination(@Query('page', ParseIntPipe) page:number ,@Query('limit', ParseIntPipe) limit:number )
     {  
         return this.eventService.getPagination(limit , page);
     }
+
+      //
+
     @Get('fl')
     FiletrBycategory(@Query('category')category:string)
     {
         return  this.eventService.FilterBycategory(category);
+    }
+    @Get('sr')
+    SercheEvents(@Query('title')title:string)
+    {
+        return  this.eventService.Search(title)
     }
 
      @Get(':id')
