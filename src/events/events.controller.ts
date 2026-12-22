@@ -1,9 +1,8 @@
-import { Body, Controller, Get,  Param,  Post } from '@nestjs/common';
+import { Body, Controller, Get,  Param,  ParseIntPipe,  Patch,  Post, Query } from '@nestjs/common';
 import { EventsService } from './events.service.js';
-import { EvnetsDto } from './DTO/events.dto.js';
-import { TicketDto } from './DTO/ticket.dto.js';
+import { EvnetsDto, UpdateEventDto } from './DTO/events.dto.js';
 
-@Controller('events')
+@Controller('api/events')
 export class EventsController {
 
     constructor(private eventService:EventsService) {}
@@ -14,23 +13,35 @@ export class EventsController {
         return  this.eventService.createEvent(data)
     }
 
-    @Post('ticket')
-    createTicket(@Body()data:TicketDto)
-    {
-        return  this.eventService.createTicket(data)
-    }
+
     @Get()
     getEvents()
     {
         return  this.eventService.getEvents()
     }
-    
+     @Get('pagination') 
+    getPagination(@Query('page', ParseIntPipe) page:number ,@Query('limit', ParseIntPipe) limit:number )
+    {  
+        return this.eventService.getPagination(limit , page);
+    }
 
      @Get(':id')
     getEventsById(@Param('id') id:string)
     {
         return  this.eventService.getEventsById(id)
     }
+
+
+    @Patch(':id')
+     UpdateEvnet(@Body()data:UpdateEventDto, @Param('id')id:string)
+     {
+        return  this.eventService.UpdateEvent(id, data)
+
+     }
+
+   
+
+     
     
 
 }

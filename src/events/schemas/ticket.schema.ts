@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 export class TicketCategory
 {
     @Prop({required:true})
+
     name:string
 
     @Prop({required:true})
@@ -14,8 +15,9 @@ export class TicketCategory
     @Prop({required:true})
     quantity:number
 
-    @Prop({ type:mongoose.Types.ObjectId , ref:'Events' , required:true})
-    eventId:string
+    // @Prop({ type:mongoose.Types.ObjectId , ref:'Events' , required:true})
+    // eventId:string
+
 }
 
 export  const  ticketSchema =  SchemaFactory.createForClass(TicketCategory);

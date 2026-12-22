@@ -1,24 +1,45 @@
-import { IsArray, IsMongoId, IsNotEmpty, IsOptional } from "class-validator"
+import { IsArray,IsNotEmpty, IsOptional,IsString,IsNumber,IsInt,Min,ValidateNested } from "class-validator";
 
+import { Type } from "class-transformer";
+import { PartialType } from "@nestjs/mapped-types";
 
+export class TicketCategoryDto {
 
-export class  EvnetsDto
-{
-    
-    
+    @IsString()
     @IsNotEmpty()
-    title:string
+    name: string;
 
-    @IsNotEmpty()
-    description:string
-    @IsNotEmpty()
-    date:Date
-    @IsNotEmpty()
-    category:string
-    
-    @IsOptional()
+    @IsNumber()
+    @Min(0)
+    price: number;
 
-    @IsArray()
-    @IsMongoId({each:true})
-    ticketCategories?:string[]
+    @IsInt()
+    @Min(0)
+    quantity: number;
 }
+
+export class EvnetsDto  {
+
+    @IsString()
+    @IsNotEmpty()
+    title: string;
+
+    @IsString()
+    @IsNotEmpty()
+    description: string;
+
+    @IsNotEmpty()
+    date: Date;
+
+    @IsString()
+    @IsNotEmpty()
+    category: string;
+
+    @IsOptional()
+    @IsArray()
+    @ValidateNested({ each: true })
+    @Type(() => TicketCategoryDto)
+    ticketCategories?: TicketCategoryDto[];
+}
+
+export class UpdateEventDto  extends PartialType(EvnetsDto){}
