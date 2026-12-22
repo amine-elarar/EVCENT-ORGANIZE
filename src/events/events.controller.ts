@@ -1,4 +1,4 @@
-import { Body, Controller, Get,  Param,  ParseIntPipe,  Patch,  Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get,  Param,  ParseIntPipe,  Patch,  Post, Query } from '@nestjs/common';
 import { EventsService } from './events.service.js';
 import { EvnetsDto, UpdateEventDto } from './DTO/events.dto.js';
 
@@ -24,6 +24,11 @@ export class EventsController {
     {  
         return this.eventService.getPagination(limit , page);
     }
+    @Get('fl')
+    FiletrBycategory(@Query('category')category:string)
+    {
+        return  this.eventService.FilterBycategory(category);
+    }
 
      @Get(':id')
     getEventsById(@Param('id') id:string)
@@ -39,9 +44,10 @@ export class EventsController {
 
      }
 
-   
-
+     @Delete(':id')  
+     DeleteEvent(@Param('id')id:string) { return  this.eventService.DeleteEvent(id)}
      
+    
     
 
 }
