@@ -8,6 +8,7 @@ import { Event, EventSchema } from './schemas/events.schema.js';
   imports: [
     MongooseModule.forFeature([{ name: Event.name, schema: EventSchema }])],
   controllers: [EventsController],
-  providers: [EventsService]
+  providers: [EventsService],
+  exports:[EventsService]
 })
 export class EventsModule {}

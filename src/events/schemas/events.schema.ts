@@ -1,14 +1,16 @@
 import { Prop, Schema, SchemaFactory  } from "@nestjs/mongoose";
+import mongoose from "mongoose";
 
 
 
 @Schema()
 export class TicketCategory
 {
+    _id:mongoose.Types.ObjectId
     @Prop({required:true})
     name:string
 
-    @Prop({required:true , min:0})
+    @Prop({required:true , min:50})
     price:number
     
     @Prop({required:true, min:0, validate:Number.isInteger})

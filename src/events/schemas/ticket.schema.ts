@@ -6,7 +6,6 @@ import mongoose from "mongoose";
 export class TicketCategory
 {
     @Prop({required:true})
-
     name:string
 
     @Prop({required:true})

@@ -1,4 +1,4 @@
-import { Body, Controller, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Param, Patch, Post  , Get} from '@nestjs/common';
 import { ReservationsService } from './reservations.service.js';
 import { ReservationDto } from './DTO/reserv.dto.js';
 
@@ -19,5 +19,15 @@ export class ReservationsController {
     CancelResserv(@Param('id')id:string)
     {
         return this.resevService.cancelReserv(id)
+    }
+    @Get()
+    getReservations()
+    {
+        return this.resevService.getReservation()
+    }
+    @Get(':id')
+    getReservationById(@Param('id') id:string)
+    {
+        return  this.resevService.getReservationById(id)
     }
 }

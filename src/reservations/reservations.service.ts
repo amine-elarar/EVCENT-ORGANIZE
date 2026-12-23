@@ -65,5 +65,13 @@ export class ReservationsService {
         return await reservation.save();
 
     }
-    
+
+       async getReservation()
+      {
+          return await this.reservModel.find()
+      }
+       async getReservationById(id:string)
+      {
+          return await this.reservModel.findById(id);
+      }
 }
