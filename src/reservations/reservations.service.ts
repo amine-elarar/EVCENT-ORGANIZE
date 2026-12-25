@@ -5,6 +5,8 @@ import mongoose, { Model } from 'mongoose';
 import { ReservationDto } from './DTO/reserv.dto.js';
 import { EventsService } from '../events/events.service.js';
 
+import * as QRCode from  'qrcode';
+
 @Injectable()
 export class ReservationsService {
 
@@ -40,7 +42,7 @@ export class ReservationsService {
          
         //  console.log(ticketCategory)
                  
-        return   await this.reservModel.create({
+        const reservation =   await this.reservModel.create({
              eventId: new mongoose.Types.ObjectId(data.eventID),
              ticketCategoryId: new mongoose.Types.ObjectId(data.ticketCatigoryId),
              quantity:data.quantity,
@@ -48,6 +50,12 @@ export class ReservationsService {
              status:"confirmed",
 
         });
+
+        const qrCode = await QRCode.toDataURL(reservation._id.toString())
+
+        reservation.qrCode = qrCode;
+        await reservation.save()
+        return reservation;
 
     }
     async  cancelReserv(id:string)

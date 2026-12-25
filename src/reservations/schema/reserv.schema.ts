@@ -20,6 +20,8 @@ export   class  Reservation
 
     @Prop({default:'confirmed'})
     status:string
+    @Prop()
+    qrCode:string
     
 
 
