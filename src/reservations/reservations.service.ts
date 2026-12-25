@@ -5,6 +5,8 @@ import mongoose, { Model } from 'mongoose';
 import { ReservationDto } from './DTO/reserv.dto.js';
 import { EventsService } from '../events/events.service.js';
 
+import * as QRCode from  'qrcode';
+
 @Injectable()
 export class ReservationsService {
 
@@ -14,7 +16,7 @@ export class ReservationsService {
     
     async createReserv(data:ReservationDto)
     { 
-        const  events = await  this.eventService.getEventsById(data.eventID);
+        const  events = await this.eventService.getEventsById(data.eventID);
          if (!events)
              throw new NotFoundException("not found ");
         
@@ -34,13 +36,13 @@ export class ReservationsService {
         // console.log(ticketCategory.quantity);
         await events.save();
 
-        console.log(totalPrice)
+        console.log(totalPrice);
 
          
          
         //  console.log(ticketCategory)
                  
-        return   await this.reservModel.create({
+        const reservation =   await this.reservModel.create({
              eventId: new mongoose.Types.ObjectId(data.eventID),
              ticketCategoryId: new mongoose.Types.ObjectId(data.ticketCatigoryId),
              quantity:data.quantity,
@@ -49,19 +51,41 @@ export class ReservationsService {
 
         });
 
+        const qrCode = await QRCode.toDataURL(reservation._id.toString())
+
+        reservation.qrCode = qrCode;
+        await reservation.save()
+        return reservation;
+
     }
     async  cancelReserv(id:string)
     {
+
         const  reservation =  await  this.reservModel.findById(id);
-        if (!reservation)
+         if (!reservation)
              throw new NotFoundException("not found ");
         
-        if (reservation.status === "cancled") {
-            throw new  BadRequestException("allready  canceled")
+        const event =  await this.eventService.getEventsById(reservation.eventId.toString())
+        if (!event) 
+            throw new NotFoundException("")
             
-        }
+        const  ticketCategory  = event.ticketCategories.find(ticket => ticket._id.toString()  === reservation.ticketCategoryId.toString())
+        if (!ticketCategory) 
+            throw new NotFoundException("")
 
-        reservation.status = "cancled";
+        console.log(ticketCategory.quantity);
+        console.log(event);
+        console.log(reservation);
+        ticketCategory.quantity += reservation.quantity ;
+
+        
+        if (reservation.status === "cancelled")
+            throw new  BadRequestException("allready  cancelled")
+
+        await event.save();
+            
+        
+        reservation.status = "cancelled";
         return await reservation.save();
 
     }

@@ -15,7 +15,7 @@ export class ReservationsController {
         return  this.resevService.createReserv(data);
 
     }
-    @Patch(':id')
+    @Patch('cancel/:id')
     CancelResserv(@Param('id')id:string)
     {
         return this.resevService.cancelReserv(id)

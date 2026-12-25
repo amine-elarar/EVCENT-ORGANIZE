@@ -12,8 +12,7 @@ export class EventsController {
     {
         return  this.eventService.createEvent(data)
     }
-
-
+    
     @Get()
     getEvents()
     {
@@ -44,19 +43,14 @@ export class EventsController {
     {
         return  this.eventService.getEventsById(id)
     }
-
-
     @Patch(':id')
      UpdateEvnet(@Body()data:UpdateEventDto, @Param('id')id:string)
      {
         return  this.eventService.UpdateEvent(id, data)
 
      }
-
-     @Delete(':id')  
+     @Delete(':id')
      DeleteEvent(@Param('id')id:string) { return  this.eventService.DeleteEvent(id)}
      
-    
-    
 
 }
