@@ -8,14 +8,13 @@ import { MongooseModule } from '@nestjs/mongoose';
 import  'dotenv/config';
 import { EventsService } from './events/events.service.js';
 import { ReservationsModule } from './reservations/reservations.module.js';
-import { UsersModule } from './users/users.module.js';
 
 const  mongoURI = process.env.MONGO_URL;
 if(!mongoURI)
   throw new  Error('Invvaid uri')
 
 @Module({
-  imports: [  MongooseModule.forRoot(mongoURI),  EventsModule, ReservationsModule, UsersModule ],
+  imports: [  MongooseModule.forRoot(mongoURI),  EventsModule, ReservationsModule ],
   controllers: [AppController, ],
   providers: [AppService, ],
 })
